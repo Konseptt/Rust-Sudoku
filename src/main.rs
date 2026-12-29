@@ -73,12 +73,12 @@ fn main() {
     );
 }
 
-fn benchmark_puzzle(name: &str, grid: &Vec<Vec<u8>>) {
+fn benchmark_puzzle(name: &str, grid: &[Vec<u8>]) {
     println!("Testing: {}", name);
     println!("\nBefore:");
     print_grid_pretty(grid);
 
-    let mut puzzle = Puzzle::new(grid.clone());
+    let mut puzzle = Puzzle::new(grid.to_vec());
     let start = Instant::now();
     let solved = solve(&mut puzzle);
     let duration = start.elapsed();
