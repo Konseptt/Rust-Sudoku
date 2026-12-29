@@ -24,13 +24,19 @@ pub async fn start_server() -> std::io::Result<()> {
     println!("\n💡 Open web/index.html in your browser to use the web interface");
     println!("Press Ctrl+C to stop the server\n");
 
+    // Hosts such as Render set PORT and need the server reachable from outside
+    let address = match std::env::var("PORT").ok().and_then(|p| p.parse().ok()) {
+        Some(port) => ("0.0.0.0", port),
+        None => ("127.0.0.1", 8080),
+    };
+
     HttpServer::new(|| {
         // Configure CORS to allow browser access
         let cors = Cors::permissive(); // Allow all origins for development
 
         App::new().wrap(cors).configure(configure_routes)
     })
-    .bind(("127.0.0.1", 8080))?
+    .bind(address)?
     .run()
     .await
 }
