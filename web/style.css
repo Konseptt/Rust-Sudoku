@@ -1,0 +1,355 @@
+/* ===== DOODLE NOTEBOOK THEME ===== */
+:root {
+    --paper-color: #fff9f0;
+    --ink-color: #2c3e50;
+    --pencil-color: #5d6d7e;
+    --highlight-color: rgba(255, 235, 59, 0.4);
+    --error-color: #e74c3c;
+    --success-color: #27ae60;
+    --grid-line-color: #aab7b8;
+
+    --font-hand: 'Patrick Hand', cursive;
+    --font-scribble: 'Caveat', cursive;
+}
+
+body {
+    background-color: #f0e6d2;
+    background-image: url("data:image/svg+xml,%3Csvg width='100' height='100' viewBox='0 0 100 100' xmlns='http://www.w3.org/2000/svg'%3E%3Cpath d='M11 18c3.866 0 7-3.134 7-7s-3.134-7-7-7-7 3.134-7 7 3.134 7 7 7zm48 25c3.866 0 7-3.134 7-7s-3.134-7-7-7-7 3.134-7 7 3.134 7 7 7zm-43-7c1.657 0 3-1.343 3-3s-1.343-3-3-3-3 1.343-3 3 1.343 3 3 3zm63 31c1.657 0 3-1.343 3-3s-1.343-3-3-3-3 1.343-3 3 1.343 3 3 3zM34 90c1.657 0 3-1.343 3-3s-1.343-3-3-3-3 1.343-3 3 1.343 3 3 3zm56-76c1.657 0 3-1.343 3-3s-1.343-3-3-3-3 1.343-3 3 1.343 3 3 3zM12 86c2.21 0 4-1.79 4-4s-1.79-4-4-4-4 1.79-4 4 1.79 4 4 4zm28-65c2.21 0 4-1.79 4-4s-1.79-4-4-4-4 1.79-4 4 1.79 4 4 4zm23-11c2.76 0 5-2.24 5-5s-2.24-5-5-5-5 2.24-5 5 2.24 5 5 5zm-6 60c2.21 0 4-1.79 4-4s-1.79-4-4-4-4 1.79-4 4 1.79 4 4 4zm29 22c2.76 0 5-2.24 5-5s-2.24-5-5-5-5 2.24-5 5 2.24 5 5 5zM32 63c2.76 0 5-2.24 5-5s-2.24-5-5-5-5 2.24-5 5 2.24 5 5 5zm57-13c2.76 0 5-2.24 5-5s-2.24-5-5-5-5 2.24-5 5 2.24 5 5 5zm-9-21c1.105 0 2-.895 2-2s-.895-2-2-2-2 .895-2 2 .895 2 2 2zM60 91c1.105 0 2-.895 2-2s-.895-2-2-2-2 .895-2 2 .895 2 2 2zM35 41c1.105 0 2-.895 2-2s-.895-2-2-2-2 .895-2 2 .895 2 2 2zM12 60c1.105 0 2-.895 2-2s-.895-2-2-2-2 .895-2 2 .895 2 2 2z' fill='%23d6cbb8' fill-opacity='0.4' fill-rule='evenodd'/%3E%3C/svg%3E");
+    font-family: var(--font-hand);
+    color: var(--ink-color);
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    min-height: 100vh;
+    margin: 0;
+    padding: 20px;
+}
+
+.notebook-page {
+    background-color: var(--paper-color);
+    width: 100%;
+    max-width: 900px;
+    min-height: 800px;
+    padding: 40px;
+    box-shadow:
+        1px 1px 0 rgba(0, 0, 0, 0.1),
+        5px 5px 15px rgba(0, 0, 0, 0.15);
+    position: relative;
+    filter: url(#rough-paper);
+    transform: rotate(-1deg);
+}
+
+.holes {
+    position: absolute;
+    left: 15px;
+    top: 0;
+    bottom: 0;
+    width: 20px;
+    background-image: radial-gradient(circle, #f0e6d2 6px, transparent 7px);
+    background-size: 100% 40px;
+    background-position: 0 20px;
+}
+
+/* ===== HEADER ===== */
+header {
+    text-align: center;
+    margin-bottom: 30px;
+    position: relative;
+}
+
+.doodle-title h1 {
+    font-family: var(--font-scribble);
+    font-size: 4rem;
+    margin: 0;
+    line-height: 1;
+    transform: rotate(-2deg);
+}
+
+.scribble-underline {
+    display: block;
+    height: 10px;
+    width: 200px;
+    margin: -10px auto 0;
+    background-image: url("data:image/svg+xml,%3Csvg width='200' height='10' viewBox='0 0 200 10' xmlns='http://www.w3.org/2000/svg'%3E%3Cpath d='M0,5 Q50,10 100,5 T200,5' fill='none' stroke='%232c3e50' stroke-width='3' stroke-linecap='round'/%3E%3C/svg%3E");
+    background-repeat: no-repeat;
+    background-position: center;
+}
+
+.handwritten-subtitle {
+    font-size: 1.5rem;
+    color: var(--pencil-color);
+    margin-top: 10px;
+    transform: rotate(1deg);
+}
+
+/* ===== MAIN LAYOUT ===== */
+.game-container {
+    display: flex;
+    gap: 40px;
+    justify-content: center;
+    align-items: flex-start;
+    flex-wrap: wrap;
+}
+
+/* ===== SUDOKU GRID ===== */
+.sketch-border {
+    padding: 10px;
+    border: 3px solid var(--ink-color);
+    border-radius: 2px;
+    position: relative;
+    background: white;
+    box-shadow: 3px 3px 0 rgba(0, 0, 0, 0.1);
+}
+
+/* Add messy corners */
+.sketch-border::before {
+    content: '';
+    position: absolute;
+    top: -5px;
+    left: -5px;
+    right: -5px;
+    bottom: -5px;
+    border: 2px solid var(--ink-color);
+    border-radius: 255px 15px 225px 15px / 15px 225px 15px 255px;
+    pointer-events: none;
+}
+
+.sudoku-grid {
+    display: grid;
+    grid-template-columns: repeat(9, 1fr);
+    border: 2px solid var(--ink-color);
+    background: var(--ink-color);
+    gap: 2px;
+}
+
+.sudoku-cell {
+    width: 45px;
+    height: 45px;
+    background: white;
+    border: none;
+    font-family: var(--font-hand);
+    font-size: 1.8rem;
+    text-align: center;
+    color: var(--ink-color);
+    outline: none;
+    cursor: url('data:image/svg+xml;utf8,<svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24"><path fill="%232c3e50" d="M3 17.25V21h3.75L17.81 9.94l-3.75-3.75L3 17.25zM20.71 7.04c.39-.39.39-1.02 0-1.41l-2.34-2.34c-.39-.39-1.02-.39-1.41 0l-1.83 1.83 3.75 3.75 1.83-1.83z"/></svg>') 0 24, auto;
+}
+
+.sudoku-cell:focus {
+    background: #fdf2e9;
+}
+
+.sudoku-cell[readonly] {
+    font-weight: bold;
+    color: black;
+}
+
+/* Hand-drawn 3x3 borders */
+.sudoku-cell:nth-child(3n) {
+    border-right: 2px solid var(--ink-color);
+}
+
+.sudoku-cell:nth-child(9n) {
+    border-right: none;
+}
+
+.sudoku-cell:nth-child(n+19):nth-child(-n+27),
+.sudoku-cell:nth-child(n+46):nth-child(-n+54) {
+    border-bottom: 2px solid var(--ink-color);
+}
+
+/* Solved & Error States */
+.sudoku-cell.solved {
+    color: var(--success-color);
+    animation: scribbleIn 0.5s ease-out;
+}
+
+.sudoku-cell.error {
+    color: var(--error-color);
+    background-image: url("data:image/svg+xml,%3Csvg width='40' height='40' viewBox='0 0 40 40' xmlns='http://www.w3.org/2000/svg'%3E%3Cpath d='M0,40 L40,0' stroke='%23e74c3c' stroke-width='1' opacity='0.3'/%3E%3C/svg%3E");
+}
+
+@keyframes scribbleIn {
+    0% {
+        transform: scale(0.8) rotate(-10deg);
+        opacity: 0;
+    }
+
+    50% {
+        transform: scale(1.1) rotate(5deg);
+    }
+
+    100% {
+        transform: scale(1) rotate(0);
+        opacity: 1;
+    }
+}
+
+/* ===== SIDEBAR & CONTROLS ===== */
+.notebook-sidebar {
+    display: flex;
+    flex-direction: column;
+    gap: 30px;
+    width: 250px;
+}
+
+.doodle-mascot {
+    text-align: center;
+    font-family: monospace;
+    font-size: 1.2rem;
+    position: relative;
+}
+
+#mascot-drawing {
+    font-size: 2rem;
+    margin-bottom: 10px;
+    white-space: pre;
+    line-height: 1.2;
+}
+
+.speech-bubble {
+    background: white;
+    border: 2px solid var(--ink-color);
+    border-radius: 50% 20% / 10% 40%;
+    padding: 15px;
+    position: relative;
+    box-shadow: 2px 2px 0 rgba(0, 0, 0, 0.1);
+}
+
+.speech-bubble::after {
+    content: '';
+    position: absolute;
+    top: -10px;
+    left: 50%;
+    border-width: 0 10px 10px;
+    border-style: solid;
+    border-color: var(--ink-color) transparent;
+    display: block;
+    width: 0;
+}
+
+.controls-area {
+    display: flex;
+    flex-direction: column;
+    gap: 15px;
+}
+
+.sketch-btn {
+    background: none;
+    border: none;
+    font-family: var(--font-scribble);
+    font-size: 1.8rem;
+    cursor: pointer;
+    position: relative;
+    padding: 10px 20px;
+    transition: transform 0.2s;
+}
+
+.sketch-btn:hover {
+    transform: scale(1.05) rotate(-2deg);
+}
+
+.sketch-btn:active {
+    transform: scale(0.95);
+}
+
+.btn-scribble {
+    position: absolute;
+    bottom: 0;
+    left: 0;
+    width: 100%;
+    height: 15px;
+    z-index: -1;
+    color: rgba(0, 0, 0, 0.1);
+    transition: color 0.3s;
+}
+
+.sketch-btn:hover .btn-scribble {
+    color: var(--highlight-color);
+}
+
+.sketch-btn.primary:hover .btn-scribble {
+    color: rgba(39, 174, 96, 0.4);
+}
+
+.sketch-btn.danger:hover .btn-scribble {
+    color: rgba(231, 76, 60, 0.4);
+}
+
+/* ===== STATS ===== */
+.stats-doodle {
+    border: 2px dashed var(--pencil-color);
+    padding: 15px;
+    border-radius: 5px;
+    transform: rotate(1deg);
+}
+
+.stats-doodle h3 {
+    margin: 0 0 10px 0;
+    font-family: var(--font-scribble);
+    font-size: 1.5rem;
+    border-bottom: 1px solid var(--pencil-color);
+}
+
+.stat-row {
+    display: flex;
+    justify-content: space-between;
+    font-size: 1.2rem;
+}
+
+.highlight-marker {
+    background: linear-gradient(120deg, rgba(255, 235, 59, 0) 0%, rgba(255, 235, 59, 0.5) 100%);
+    padding: 0 5px;
+}
+
+/* ===== FOOTER ===== */
+.doodle-footer {
+    text-align: center;
+    margin-top: 40px;
+    font-size: 0.9rem;
+    color: var(--pencil-color);
+    opacity: 0.7;
+}
+
+/* ===== LOADING ===== */
+.loading-overlay {
+    position: fixed;
+    top: 0;
+    left: 0;
+    right: 0;
+    bottom: 0;
+    background: rgba(255, 249, 240, 0.9);
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    z-index: 1000;
+}
+
+.hidden {
+    display: none;
+}
+
+.pencil-loading {
+    position: relative;
+    width: 100px;
+    height: 100px;
+}
+
+.pencil {
+    position: absolute;
+    width: 40px;
+    height: 40px;
+    background: url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='%232c3e50'><path d='M3 17.25V21h3.75L17.81 9.94l-3.75-3.75L3 17.25z'/></svg>") no-repeat center/contain;
+    animation: write 1s infinite alternate;
+}
+
+@keyframes write {
+    0% {
+        transform: translate(0, 0) rotate(0deg);
+    }
+
+    100% {
+        transform: translate(50px, 20px) rotate(10deg);
+    }
+}
