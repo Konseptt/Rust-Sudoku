@@ -38,14 +38,3 @@ jobs:
 
       - name: Run additional tests
         run: cargo test --all-targets --all-features --verbose
-
-      - name: Run code coverage
-        run: cargo tarpaulin --out Xml
-
-      - name: Upload coverage to Codecov
-        uses: codecov/codecov-action@v2
-        with:
-          files: ./coverage.xml
-          flags: unittests
-          name: codecov-umbrella
-          fail_ci_if_error: true
