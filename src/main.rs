@@ -90,7 +90,7 @@ fn benchmark_puzzle(name: &str, grid: &Vec<Vec<u8>>) {
     println!();
 }
 
-fn print_grid_pretty(grid: &Vec<Vec<u8>>) {
+fn print_grid_pretty(grid: &[Vec<u8>]) {
     for (i, row) in grid.iter().enumerate() {
         if i % 3 == 0 && i != 0 {
             println!("  ------+-------+------");
