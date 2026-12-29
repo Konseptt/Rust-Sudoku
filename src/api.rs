@@ -28,7 +28,7 @@ pub struct GenerateResponse {
 }
 
 /// POST /api/solve - Solve a Sudoku puzzle
-/// 
+///
 /// Accepts a 9x9 grid and returns the solved grid with timing information
 pub async fn solve_puzzle(req: web::Json<SolveRequest>) -> impl Responder {
     // Validate grid dimensions
@@ -58,12 +58,12 @@ pub async fn solve_puzzle(req: web::Json<SolveRequest>) -> impl Responder {
     }
 
     let mut puzzle = Puzzle::new(req.grid.clone());
-    
+
     // Time the solve operation
     let start = Instant::now();
     let success = solve(&mut puzzle);
     let duration = start.elapsed();
-    
+
     let solve_time_micros = duration.as_micros();
     let solve_time_ms = duration.as_secs_f64() * 1000.0;
 
@@ -87,11 +87,11 @@ pub async fn solve_puzzle(req: web::Json<SolveRequest>) -> impl Responder {
 }
 
 /// GET /api/generate - Generate a random Sudoku puzzle
-/// 
+///
 /// Returns a randomly generated puzzle with approximately 40 empty cells
 pub async fn generate_puzzle() -> impl Responder {
     let puzzle = generate_sudoku();
-    
+
     HttpResponse::Ok().json(GenerateResponse {
         grid: puzzle.grid().clone(),
     })
