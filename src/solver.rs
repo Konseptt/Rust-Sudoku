@@ -15,7 +15,7 @@ use rand::Rng;
 /// `true` if the puzzle is solved successfully, `false` otherwise.
 pub fn solve(puzzle: &mut Puzzle) -> bool {
     let grid = puzzle.grid_mut();
-    
+
     // Convert to flat array for better cache locality
     let mut flat_grid = [0u8; 81];
     for i in 0..9 {
@@ -23,9 +23,9 @@ pub fn solve(puzzle: &mut Puzzle) -> bool {
             flat_grid[i * 9 + j] = grid[i][j];
         }
     }
-    
-    let result = solve_sudoku_ultra(& mut flat_grid);
-    
+
+    let result = solve_sudoku_ultra(&mut flat_grid);
+
     // Convert back to 2D grid
     if result {
         for i in 0..9 {
@@ -34,7 +34,7 @@ pub fn solve(puzzle: &mut Puzzle) -> bool {
             }
         }
     }
-    
+
     result
 }
 
@@ -42,9 +42,9 @@ pub fn solve(puzzle: &mut Puzzle) -> bool {
 /// Uses bitmasks where bits 1-9 represent numbers 1-9.
 #[derive(Clone)]
 struct ConstraintState {
-    rows: [u16; 9],    // Bitset for each row
-    cols: [u16; 9],    // Bitset for each column
-    boxes: [u16; 9],   // Bitset for each 3x3 box
+    rows: [u16; 9],  // Bitset for each row
+    cols: [u16; 9],  // Bitset for each column
+    boxes: [u16; 9], // Bitset for each 3x3 box
 }
 
 impl ConstraintState {
@@ -104,7 +104,7 @@ impl ConstraintState {
     fn count_possible(&self, row: usize, col: usize) -> u32 {
         self.get_possible_values(row, col).count_ones()
     }
-    
+
     /// Extracts the single value from a bitset (assumes exactly one bit is set).
     #[inline(always)]
     fn extract_single_value(bitset: u16) -> u8 {
@@ -115,12 +115,12 @@ impl ConstraintState {
 /// Ultra-optimized Sudoku solver with naked singles, hidden singles, and efficient MRV.
 fn solve_sudoku_ultra(grid: &mut [u8; 81]) -> bool {
     let mut state = ConstraintState::from_grid(grid);
-    
+
     // Apply naked singles and hidden singles before backtracking
     if !apply_constraint_propagation(grid, &mut state) {
         return false;
     }
-    
+
     solve_with_optimizations(grid, &mut state)
 }
 
@@ -129,10 +129,10 @@ fn solve_sudoku_ultra(grid: &mut [u8; 81]) -> bool {
 #[inline]
 fn apply_constraint_propagation(grid: &mut [u8; 81], state: &mut ConstraintState) -> bool {
     let mut progress = true;
-    
+
     while progress {
         progress = false;
-        
+
         // Naked singles: fill cells with only one possibility
         // Collect the updates first to avoid borrowing conflicts
         let mut updates = Vec::new();
@@ -140,31 +140,31 @@ fn apply_constraint_propagation(grid: &mut [u8; 81], state: &mut ConstraintState
             if cell == 0 {
                 let (row, col) = (idx / 9, idx % 9);
                 let possible = state.get_possible_values(row, col);
-                
+
                 if possible == 0 {
                     return false; // No valid values
                 }
-                
+
                 if possible.count_ones() == 1 {
                     let num = ConstraintState::extract_single_value(possible);
                     updates.push((idx, row, col, num));
                 }
             }
         }
-        
+
         // Apply the updates
         for (idx, row, col, num) in updates {
             grid[idx] = num;
             state.place(row, col, num);
             progress = true;
         }
-        
+
         // Hidden singles: numbers that can only go in one place
         if apply_hidden_singles(grid, state) {
             progress = true;
         }
     }
-    
+
     true
 }
 
@@ -172,7 +172,7 @@ fn apply_constraint_propagation(grid: &mut [u8; 81], state: &mut ConstraintState
 #[inline]
 fn apply_hidden_singles(grid: &mut [u8; 81], state: &mut ConstraintState) -> bool {
     let mut progress = false;
-    
+
     // Check rows
     for row in 0..9 {
         for num in 1..=9u8 {
@@ -180,7 +180,7 @@ fn apply_hidden_singles(grid: &mut [u8; 81], state: &mut ConstraintState) -> boo
             if (state.rows[row] & bit) != 0 {
                 continue; // Already placed
             }
-            
+
             let mut possible_positions = Vec::with_capacity(9);
             for col in 0..9 {
                 let idx = row * 9 + col;
@@ -191,7 +191,7 @@ fn apply_hidden_singles(grid: &mut [u8; 81], state: &mut ConstraintState) -> boo
                     }
                 }
             }
-            
+
             if possible_positions.len() == 1 {
                 let (r, c, idx) = possible_positions[0];
                 grid[idx] = num;
@@ -200,7 +200,7 @@ fn apply_hidden_singles(grid: &mut [u8; 81], state: &mut ConstraintState) -> boo
             }
         }
     }
-    
+
     // Check columns
     for col in 0..9 {
         for num in 1..=9u8 {
@@ -208,7 +208,7 @@ fn apply_hidden_singles(grid: &mut [u8; 81], state: &mut ConstraintState) -> boo
             if (state.cols[col] & bit) != 0 {
                 continue;
             }
-            
+
             let mut possible_positions = Vec::with_capacity(9);
             for row in 0..9 {
                 let idx = row * 9 + col;
@@ -219,7 +219,7 @@ fn apply_hidden_singles(grid: &mut [u8; 81], state: &mut ConstraintState) -> boo
                     }
                 }
             }
-            
+
             if possible_positions.len() == 1 {
                 let (r, c, idx) = possible_positions[0];
                 grid[idx] = num;
@@ -228,7 +228,7 @@ fn apply_hidden_singles(grid: &mut [u8; 81], state: &mut ConstraintState) -> boo
             }
         }
     }
-    
+
     // Check boxes
     for box_idx in 0..9 {
         for num in 1..=9u8 {
@@ -236,11 +236,11 @@ fn apply_hidden_singles(grid: &mut [u8; 81], state: &mut ConstraintState) -> boo
             if (state.boxes[box_idx] & bit) != 0 {
                 continue;
             }
-            
+
             let box_row = (box_idx / 3) * 3;
             let box_col = (box_idx % 3) * 3;
             let mut possible_positions = Vec::with_capacity(9);
-            
+
             for i in 0..3 {
                 for j in 0..3 {
                     let row = box_row + i;
@@ -254,7 +254,7 @@ fn apply_hidden_singles(grid: &mut [u8; 81], state: &mut ConstraintState) -> boo
                     }
                 }
             }
-            
+
             if possible_positions.len() == 1 {
                 let (r, c, idx) = possible_positions[0];
                 grid[idx] = num;
@@ -263,7 +263,7 @@ fn apply_hidden_singles(grid: &mut [u8; 81], state: &mut ConstraintState) -> boo
             }
         }
     }
-    
+
     progress
 }
 
@@ -277,15 +277,15 @@ fn solve_with_optimizations(grid: &mut [u8; 81], state: &mut ConstraintState) ->
         if cell == 0 {
             let (row, col) = (idx / 9, idx % 9);
             let choices = state.count_possible(row, col);
-            
+
             if choices == 0 {
                 return false; // No valid values, backtrack immediately
             }
-            
+
             if choices < min_choices {
                 min_choices = choices;
                 best_cell = Some((idx, row, col));
-                
+
                 if min_choices == 1 {
                     // Can't do better than 1 choice
                     break;
@@ -302,7 +302,7 @@ fn solve_with_optimizations(grid: &mut [u8; 81], state: &mut ConstraintState) ->
 
     // Try each possible value
     let possible = state.get_possible_values(row, col);
-    
+
     for num in 1..=9u8 {
         let bit = 1u16 << num;
         if (possible & bit) != 0 {
@@ -323,7 +323,6 @@ fn solve_with_optimizations(grid: &mut [u8; 81], state: &mut ConstraintState) ->
 
     false
 }
-
 
 /// Legacy validation function (kept for compatibility in generator).
 fn is_valid(grid: &[Vec<u8>], row: usize, col: usize, num: u8) -> bool {
@@ -357,7 +356,7 @@ fn is_valid(grid: &[Vec<u8>], row: usize, col: usize, num: u8) -> bool {
 /// A new `Puzzle` instance with a randomly generated Sudoku puzzle.
 pub fn generate_sudoku() -> Puzzle {
     let mut grid = vec![vec![0; 9]; 9];
-    
+
     // Use a randomized solver for generation to create variety
     generate_filled_grid(&mut grid);
 
@@ -383,7 +382,7 @@ fn generate_filled_grid(grid: &mut Vec<Vec<u8>>) -> bool {
             if grid[i][j] == 0 {
                 let mut nums: Vec<u8> = (1..=9).collect();
                 nums.shuffle(&mut thread_rng());
-                
+
                 for &num in &nums {
                     if is_valid(grid, i, j, num) {
                         grid[i][j] = num;
@@ -424,9 +423,17 @@ mod tests {
     #[test]
     fn test_generate_sudoku() {
         let puzzle = generate_sudoku();
-        assert!(puzzle.grid().iter().flatten().filter(|&&cell| cell == 0).count() >= 40);
+        assert!(
+            puzzle
+                .grid()
+                .iter()
+                .flatten()
+                .filter(|&&cell| cell == 0)
+                .count()
+                >= 40
+        );
     }
-    
+
     #[test]
     fn test_hard_puzzle() {
         // One of the hardest known sudoku puzzles
@@ -443,5 +450,23 @@ mod tests {
         ]);
 
         assert!(solve(&mut puzzle));
+    }
+
+    #[test]
+    fn test_is_valid() {
+        let grid = vec![
+            vec![5, 3, 0, 0, 7, 0, 0, 0, 0],
+            vec![6, 0, 0, 1, 9, 5, 0, 0, 0],
+            vec![0, 9, 8, 0, 0, 0, 0, 6, 0],
+            vec![8, 0, 0, 0, 6, 0, 0, 0, 3],
+            vec![4, 0, 0, 8, 0, 3, 0, 0, 1],
+            vec![7, 0, 0, 0, 2, 0, 0, 0, 6],
+            vec![0, 6, 0, 0, 0, 0, 2, 8, 0],
+            vec![0, 0, 0, 4, 1, 9, 0, 0, 5],
+            vec![0, 0, 0, 0, 8, 0, 0, 7, 9],
+        ];
+
+        assert!(is_valid(&grid, 0, 2, 4));
+        assert!(!is_valid(&grid, 0, 2, 5));
     }
 }

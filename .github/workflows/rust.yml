@@ -35,3 +35,6 @@ jobs:
 
       - name: Run rustfmt
         run: cargo fmt -- --check
+
+      - name: Run additional tests
+        run: cargo test --all-targets --all-features --verbose

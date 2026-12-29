@@ -1,5 +1,5 @@
-use actix_web::{web, App, HttpServer};
 use actix_cors::Cors;
+use actix_web::{web, App, HttpServer};
 
 use crate::api::{generate_puzzle, health_check, solve_puzzle};
 
@@ -27,10 +27,8 @@ pub async fn start_server() -> std::io::Result<()> {
     HttpServer::new(|| {
         // Configure CORS to allow browser access
         let cors = Cors::permissive(); // Allow all origins for development
-        
-        App::new()
-            .wrap(cors)
-            .configure(configure_routes)
+
+        App::new().wrap(cors).configure(configure_routes)
     })
     .bind(("127.0.0.1", 8080))?
     .run()
